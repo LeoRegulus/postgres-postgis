@@ -1,0 +1,22 @@
+# Archivos y carpetas comunes a ignorar en proyectos Docker/Postgres
+.env
+.env.*
+!.env.example
+*.log
+*.tmp
+*.swp
+*.swo
+# Archivos de sistema
+.DS_Store
+Thumbs.db
+# Archivos de configuración de editor
+.vscode/
+.idea/
+# Archivos de volúmenes y datos
+/data/
+/db-data/
+# Archivos de backup
+*.bak
+*.backup
+# Otros
+node_modules/

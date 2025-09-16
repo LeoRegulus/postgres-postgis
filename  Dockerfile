@@ -1,0 +1,14 @@
+# Usa la imagen oficial de PostGIS (basada en PostgreSQL)
+FROM postgis/postgis:15-3.4
+
+# Opcional: copia scripts de inicialización
+# Se ejecutan automáticamente en orden alfabético
+COPY ./init/ /docker-entrypoint-initdb.d/
+
+# (Opcional) Si quieres personalizar más, puedes copiar archivos de configuración
+# COPY postgresql.conf /etc/postgresql/postgresql.conf
+
+# El contenedor ya expone el puerto 5432 por defecto
+# ENTRYPOINT y CMD ya están definidos en la imagen base
+
+# ✅ ¡Listo! No necesitas más.

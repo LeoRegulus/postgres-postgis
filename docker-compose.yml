@@ -1,0 +1,45 @@
+version: '3.8'
+
+services:
+  # ------------------------------------------
+  # Servicio: PostgreSQL + PostGIS
+  # ------------------------------------------
+  postgres-postgis:
+    build: .
+    container_name: postgres-postgis-app
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB}
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./init:/docker-entrypoint-initdb.d
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # ------------------------------------------
+  # Servicio: pgAdmin 4 (interfaz web)
+  # ------------------------------------------
+  pgadmin:
+    image: dpage/pgadmin4:latest
+    container_name: pgadmin-app
+    restart: unless-stopped
+    environment:
+      PGADMIN_DEFAULT_EMAIL: ${PGADMIN_DEFAULT_EMAIL}                 # Tu email para login
+      PGADMIN_DEFAULT_PASSWORD: ${PGADMIN_DEFAULT_PASSWORD}           # Contraseña para pgAdmin
+    ports:
+      - "8080:80"                                  # Accede desde http://localhost:8080
+    volumes:
+      - pgadmin_data:/var/lib/pgadmin
+    depends_on:
+      - postgres-postgis
+
+volumes:
+  postgres_data:
+  pgadmin_data:
